@@ -18,7 +18,10 @@ from pathlib import Path
 from typing import Any, Iterator
 
 GENESIS_HASH = "0" * 64
-DEFAULT_LEDGER_DB = Path(__file__).resolve().parent.parent / "data" / "mcpguard_ledger.db"
+DEFAULT_LEDGER_DB = Path(
+    os.getenv("MCPGUARD_LEDGER_PATH")
+    or str(Path(__file__).resolve().parent.parent / "data" / "mcpguard_ledger.db")
+)
 
 
 def _canonical_json(data: dict[str, Any]) -> str:

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mcpguard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn mcpguard.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: MCPGUARD_SIGNING_KEY
+        generateValue: true
+      - key: MCPGUARD_LEDGER_PATH
+        value: /tmp/mcpguard_ledger.db
