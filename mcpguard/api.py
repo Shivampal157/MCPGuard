@@ -226,7 +226,7 @@ async function sendCall(){
     arguments: JSON.parse(document.getElementById('toolArgs').value || '{}')
   };
   const r = await fetch('/api/gateway/call',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-  document.getElementById('callOut').textContent = 'HTTP ' + r.status + '\n' + JSON.stringify(await r.json(),null,2);
+  document.getElementById('callOut').textContent = 'HTTP ' + r.status + '\\n' + JSON.stringify(await r.json(),null,2);
 }
 async function verifyChain(){
   const r = await fetch('/api/ledger/verify');
